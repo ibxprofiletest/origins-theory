@@ -67614,7 +67614,6 @@ class SkinAnimation {
             {
               width: 34,
               height: 34,
-              bg: "assets/images/ui/ig.png",
               _type: "glObject",
               refName: "ig",
               children: [],
@@ -67622,7 +67621,6 @@ class SkinAnimation {
             {
               width: 30,
               height: 30,
-              bg: "assets/images/ui/in.png",
               _type: "glObject",
               refName: "in",
               children: [],
@@ -67724,26 +67722,9 @@ class SkinAnimation {
             ),
           "#"
         ),
-        _this.ig.interact(
-          hover,
-          (_) =>
-            window.open("https://www.instagram.com/activetheory", "_blank"),
-          "#",
-          "Instagram"
-        ),
-        _this.in.interact(
-          hover,
-          (_) =>
-            window.open(
-              "https://www.linkedin.com/company/active-theory/",
-              "_blank"
-            ),
-          "#",
-          "Linked in"
-        ),
         _this.tw.interact(
           hover,
-          (_) => window.open("https://twitter.com/active_theory", "_blank"),
+          (_) => window.open("https://x.com/", "_blank"),
           "#",
           "Twitter"
         ),
@@ -69563,6 +69544,14 @@ class SkinAnimation {
                       children: [],
                     },
                   ],
+                },
+                {
+                  width: 30,
+                  height: 30,
+                  bg: "assets/images/ui/tw.png",
+                  _type: "div",
+                  refName: "tw",
+                  children: [],
                 },
               ],
             },
