@@ -77133,13 +77133,6 @@ class SkinAnimation {
               animated: !0,
               delay: 600,
             }),
-            caseStudyURL &&
-              _this.set("ChatDOM/updateLink", {
-                title: "Medium Case Study",
-                href: caseStudyURL,
-                animated: !0,
-                delay: 800,
-              }),
             _this.set("ChatDOM/updateFilter", {
               title: "<- Close",
               tag: null,
