@@ -67712,8 +67712,7 @@ class SkinAnimation {
         ),
         _this.subscribe.interact(
           hover,
-          (_) =>
-            window.open("https://mailchi.mp/activetheory/newsletter", "_blank"),
+          (_) => window.open("/newsletter.html", "_blank"),
           "#"
         ),
         _this.privacy.interact(
