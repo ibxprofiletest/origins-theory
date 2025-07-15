@@ -67724,7 +67724,7 @@ class SkinAnimation {
         ),
         _this.tw.interact(
           hover,
-          (_) => window.open("https://x.com/", "_blank"),
+          (_) => window.open("https://x.com/origins_theory", "_blank"),
           "#",
           "Twitter"
         ),
@@ -69545,14 +69545,6 @@ class SkinAnimation {
                     },
                   ],
                 },
-                {
-                  width: 30,
-                  height: 30,
-                  bg: "assets/images/ui/tw.png",
-                  _type: "div",
-                  refName: "tw",
-                  children: [],
-                },
               ],
             },
           ],
@@ -69603,6 +69595,8 @@ class SkinAnimation {
           )),
         (_this.goNext = (_) =>
           _this.set("songIndex", (_this.get("songIndex") + 1) % SONGS.length)),
+        (_this.pageout = (_) =>
+          window.location("https://x.com")),
         (function setup() {
           SONGS.forEach((song) =>
             _this.sfx.registerSound(song.title, Assets.getPath(song.src))
