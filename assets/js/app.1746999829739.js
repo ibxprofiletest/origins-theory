@@ -1562,7 +1562,7 @@ function RNG(seed) {
         } catch (e) {}
         return -1;
       })()),
-      
+
       (this.system.browser =
         "ios" == _this.system.os
           ? _this.detect(["twitter", "fbios", "instagram"])
@@ -25086,6 +25086,7 @@ class Mesh extends Base3D {
   get shader() {
     return this._shader;
   }
+  
   isInsideOf(mesh) {
     return (
       this.box3 || (this.box3 = new Box3()),
