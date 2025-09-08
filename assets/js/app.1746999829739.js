@@ -70930,7 +70930,7 @@ class SkinAnimation {
             {
               width: 34,
               height: 34,
-              bg: "assets/images/ui/ig.png",
+              // bg: "assets/images/ui/ig.png",
               _type: "glObject",
               refName: "ig",
               children: [],
@@ -70938,7 +70938,7 @@ class SkinAnimation {
             {
               width: 30,
               height: 30,
-              bg: "assets/images/ui/in.png",
+              // bg: "assets/images/ui/in.png",
               _type: "glObject",
               refName: "in",
               children: [],
@@ -71018,9 +71018,9 @@ class SkinAnimation {
         GLA11y.objectNode(_this.email, _this.ui.group),
         GLA11y.objectNode(_this.subscribe, _this.ui.group),
         GLA11y.objectNode(_this.privacy, _this.ui.group),
-        GLA11y.objectNode(_this.in, _this.ui.group),
+        // GLA11y.objectNode(_this.in, _this.ui.group),
         GLA11y.objectNode(_this.tw, _this.ui.group),
-        GLA11y.objectNode(_this.ig, _this.ui.group),
+        // GLA11y.objectNode(_this.ig, _this.ui.group),
         _this.email.interact(
           hover,
           (_) => window.open("mailto:hello@originstheory.net"),
@@ -71029,35 +71029,35 @@ class SkinAnimation {
         _this.subscribe.interact(
           hover,
           (_) =>
-            window.open("https://newsletter-signup-five.vercel.app/", "_blank"),
+            window.open("https://newsletter.originstheory.com/", "_blank"),
           "#"
         ),
         _this.privacy.interact(
           hover,
           (_) =>
             window.open(
-              "https://origins-theory-privacy.vercel.app/",
+              "http://privacy.originstheory.com",
               "_blank"
             ),
           "#"
         ),
-        _this.ig.interact(
-          hover,
-          (_) =>
-            window.open("https://www.instagram.com/activetheory", "_blank"),
-          "#",
-          "Instagram"
-        ),
-        _this.in.interact(
-          hover,
-          (_) =>
-            window.open(
-              "https://www.linkedin.com/company/active-theory/",
-              "_blank"
-            ),
-          "#",
-          "Linked in"
-        ),
+        // _this.ig.interact(
+        //   hover,
+        //   (_) =>
+        //     window.open("https://www.instagram.com/activetheory", "_blank"),
+        //   "#",
+        //   "Instagram"
+        // ),
+        // _this.in.interact(
+        //   hover,
+        //   (_) =>
+        //     window.open(
+        //       "https://www.linkedin.com/company/active-theory/",
+        //       "_blank"
+        //     ),
+        //   "#",
+        //   "Linked in"
+        // ),
         _this.tw.interact(
           hover,
           (_) => window.open("https://twitter.com/active_theory", "_blank"),
