@@ -1562,6 +1562,7 @@ function RNG(seed) {
         } catch (e) {}
         return -1;
       })()),
+      
       (this.system.browser =
         "ios" == _this.system.os
           ? _this.detect(["twitter", "fbios", "instagram"])
