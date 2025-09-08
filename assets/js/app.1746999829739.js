@@ -70242,7 +70242,7 @@ class SkinAnimation {
           _this.layers.text.group,
           _this.layers.text.text.text.string
         );
-      let url = "https://atlab-six.vercel.app";
+      let url = "https://atlab.originstheory.com";
       async function updateLayout() {
         Device.mobile && Stage.height > Stage.width
           ? ((_this.layers.text.group.position.x = 0.2),
