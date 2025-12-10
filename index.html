@@ -70,6 +70,69 @@
     />
     <meta name="msapplication-TileColor" content="#ffffff" />
     <meta name="theme-color" content="#000000" />
+    <style>
+      /* Buttons positioned to the left of the top-right pill nav */
+      .cta-overlay {
+        position: fixed;
+        top: 45px;
+        right: 310px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 200;
+        pointer-events: auto;
+      }
+      .cta-overlay a,
+      .cta-overlay button {
+        font-family: "nbarchitekt", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: #f6f6f6;
+        text-transform: uppercase;
+        height: 42px;
+        padding: 0 18px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(14, 18, 26, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        outline: none;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        text-decoration: none;
+      }
+      .cta-overlay a:hover,
+      .cta-overlay button:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+      .cta-overlay .icon-btn {
+        width: 42px;
+        padding: 0;
+        text-align: center;
+      }
+      .cta-overlay .coming-soon {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      @media (max-width: 1024px) {
+        .cta-overlay {
+          top: 26px;
+          right: 200px;
+        }
+      }
+      @media (max-width: 768px) {
+        .cta-overlay {
+          top: auto;
+          bottom: 28px;
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+        }
+      }
+    </style>
     <style type="text/css">
       #Stage,
       body,
@@ -228,6 +291,12 @@
     </script>
   </head>
   <body>
+    <div class="cta-overlay">
+      <a href="https://x.com/origins_theory" class="icon-btn" aria-label="Twitter/X" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/twitter.svg" alt="Twitter/X" />
+      </a>
+      <button type="button" class="coming-soon" aria-label="Coming soon">CA: Coming Soon</button>
+    </div>
     <noscript
       ><p
         style="
@@ -242,5 +311,44 @@
         Please enable javascript
       </p></noscript
     >
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const copyBtn = document.querySelector(".cta-overlay .coming-soon");
+        if (!copyBtn) return;
+        const defaultText = "CA: Coming Soon";
+        let resetTimeout;
+
+        const setText = (text) => {
+          copyBtn.textContent = text;
+        };
+
+        const fallbackCopy = (text) => {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+        };
+
+        copyBtn.addEventListener("click", async () => {
+          clearTimeout(resetTimeout);
+          try {
+            await navigator.clipboard.writeText(defaultText);
+            setText("Copied!");
+          } catch (err) {
+            try {
+              fallbackCopy(defaultText);
+              setText("Copied!");
+            } catch (err2) {
+              setText("Copy failed");
+            }
+          }
+          resetTimeout = setTimeout(() => setText(defaultText), 1500);
+        });
+      });
+    </script>
   </body>
 </html>
